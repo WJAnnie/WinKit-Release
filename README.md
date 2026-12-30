@@ -9,9 +9,20 @@ Windows 11 / 10 轻量级综合效率工具箱 · 原生 Mica / Acrylic 毛玻�
 [![在线产品官网](https://img.shields.io/badge/在线官网-立即访问-0067C0?style=for-the-badge)](https://wjannie.github.io/WinKit-Release/)
 [![最新版本](https://img.shields.io/badge/下载-WinKit%20v1.3.2%20(72.9%20MB)-059669?style=for-the-badge)](https://github.com/WJAnnie/WinKit-Release/releases/download/v1.3.2/WinKit-Setup-v1.3.2.exe)
 
+<br />
+<br />
+
+<img src="assets/showcase-bento.png" alt="WinKit v1.3.2 核心功能全景示意图" width="100%" />
+
 </div>
 
 ---
+
+## 一个 WinKit，替代 7 类常驻效率软件
+
+<p align="center">
+  <img src="assets/showcase-7in1.png" alt="一个 WinKit 替代 7 类常驻效率软件" width="100%" />
+</p>
 
 ## 核心亮点
 
