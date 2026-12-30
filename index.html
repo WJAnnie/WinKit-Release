@@ -1027,11 +1027,81 @@
       padding: 28px; box-shadow: var(--shadow-lg);
     }
 
+    /* =========================================================================
+       Section: WinKit Pro Buyout & QR Payment (#pro)
+       ========================================================================= */
+    .pro-grid {
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: stretch;
+    }
+    .pro-tier-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 20px; padding: 26px 26px 24px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column;
+    }
+    .pro-tier-card.featured {
+      border: 1.5px solid var(--accent);
+      box-shadow: var(--shadow-md);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-elevated) 28%);
+    }
+    .pro-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.76rem; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); width: fit-content;
+    }
+    .pro-badge.green { background: var(--green-soft); color: var(--green); }
+    .pro-price-row {
+      display: flex; align-items: baseline; gap: 10px; margin: 14px 0 6px;
+    }
+    .pro-price { font-size: 2.3rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
+    .pro-price-old { font-size: 1rem; color: var(--ink-muted); text-decoration: line-through; }
+    .pro-price-note { font-size: 0.82rem; color: var(--green); font-weight: 600; }
+    .pro-list {
+      list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 9px;
+      font-size: 0.89rem; color: var(--ink-secondary);
+    }
+    .pro-list li { display: flex; align-items: flex-start; gap: 9px; line-height: 1.55; }
+    .pro-check { color: var(--green); font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+    .pro-check.blue { color: var(--accent); }
+
+    .pay-box {
+      margin-top: 22px; background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      border-radius: 22px; padding: 28px; box-shadow: var(--shadow-md);
+    }
+    .pay-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 22px;
+    }
+    .pay-qr-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(210px, 270px));
+      justify-content: center; gap: 28px; margin: 12px 0 24px;
+    }
+    .pay-qr-card {
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px; text-align: center;
+      transition: transform 0.25s var(--spring), box-shadow 0.25s ease;
+    }
+    .pay-qr-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .pay-qr-card img {
+      width: 100%; height: auto; display: block; border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.10);
+    }
+    .pay-qr-caption {
+      margin-top: 10px; font-size: 0.84rem; font-weight: 700; color: var(--ink);
+    }
+    .pay-steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .pay-step {
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; font-size: 0.84rem; color: var(--ink-secondary);
+    }
+    .pay-step strong { display: block; color: var(--ink); font-size: 0.9rem; margin-bottom: 4px; }
+
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s var(--spring); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 960px) {
-      .chapter, .extras-grid, .trust-grid { grid-template-columns: 1fr; }
+      .chapter, .extras-grid, .trust-grid, .pro-grid, .pay-steps { grid-template-columns: 1fr; }
       .chapter.flip .chapter-copy, .chapter.flip .chapter-stage { order: initial; }
       .sim-metrics { grid-template-columns: repeat(2, 1fr); }
       .md-grid { grid-template-columns: 1fr; }
@@ -1040,6 +1110,7 @@
     }
     @media (max-width: 720px) {
       section { padding: 56px 0; }
+      .pay-qr-grid { grid-template-columns: 1fr; max-width: 280px; margin-left: auto; margin-right: auto; }
       .nav-links { display: none; }
       .cmd-rows { grid-template-columns: 1fr; }
       .ba-switcher { min-width: 100%; }
@@ -1080,6 +1151,7 @@
         <a href="#stories">核心体验</a>
         <a href="#more">顺手小工具</a>
         <a href="#lightweight">轻快克制</a>
+        <a href="#pro" style="color:var(--accent);font-weight:600;">Pro 买断</a>
         <a href="#faq">常见问题</a>
       </nav>
 
@@ -1112,7 +1184,7 @@
       </h1>
 
       <p class="hero-sub">
-        截图取色与 65,000px 无缝长图、一键 BI 数字与隐私脱敏、同屏多二维码与 Wi-Fi 提取、表格/公式识别与 Glance 级原位译图、锁窗录屏与录音转 AI 纪要、合盖不关机、WebDAV 云同步与三指触控，轻盈收进一个原生工具箱。
+        截图取色与 65,000px 无缝长图、一键智能高斯模糊脱敏、同屏多二维码与 Wi-Fi 提取、表格/公式识别与 Glance 级原位译图、锁窗录屏与录音转 AI 纪要、合盖不关机、WebDAV 云同步与三指触控，轻盈收进一个原生工具箱。
       </p>
 
       <div class="hero-actions">
@@ -1835,6 +1907,98 @@
           <div class="trust-metric">0 闪窗静默自启</div>
           <h3>一键安装 · 随身迁移</h3>
           <p>后台全走纯消息句柄零启动闪烁；双击安装即享静默自启，所有配置集中在 <code style="font-family:var(--font-mono);">data/</code> 目录换机直接带走。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5.5: Free vs WinKit Pro Buyout & Payment (#pro)
+       ========================================================================= -->
+  <section id="pro" style="padding-top:24px;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">透明定价 · 拒绝年费焦虑</span>
+        <h2>80% 日常核心功能永久免费，Pro 一次买断终身有效</h2>
+        <p>免费版无广告、无水印、无弹窗；4 项高阶办公效率能力每项均赠送 <strong>5 次完整免费体验</strong>，真正顺手后再买断。</p>
+      </div>
+
+      <div class="pro-grid reveal">
+        <!-- Free Tier -->
+        <div class="pro-tier-card">
+          <span class="pro-badge green">永久免费 · 零广告零水印</span>
+          <div class="pro-price-row">
+            <span class="pro-price">¥0</span>
+            <span class="pro-price-note">日常 80% 核心能力永久免费</span>
+          </div>
+          <p style="margin:4px 0 0;font-size:0.86rem;color:var(--ink-secondary);">
+            足以替代日常绝大部分截图、贴图、识字、翻译与系统效率小工具。
+          </p>
+          <ul class="pro-list">
+            <li><span class="pro-check">✓</span><span>零闪屏截图 · 10 种矢量标注 · 放大镜取色 · 高分屏无损置顶贴图</span></li>
+            <li><span class="pro-check">✓</span><span>65,000px 自适应滚动长截图 · 同屏多二维码 &amp; Wi-Fi 密码提取</span></li>
+            <li><span class="pro-check">✓</span><span>本地离线 PP-OCRv4 识字 · Glance 级原位译图（必应/有道国内直连）</span></li>
+            <li><span class="pro-check">✓</span><span>锁窗录屏 · 双轨纯 WAV 录音 · 剪贴板历史 · 空格快看 Markdown/代码</span></li>
+            <li><span class="pro-check">✓</span><span>NTFS 全盘秒搜 · 三指触控拖拽 · 深度内存清理 · 合盖不关机</span></li>
+          </ul>
+        </div>
+
+        <!-- Pro Tier -->
+        <div class="pro-tier-card featured">
+          <span class="pro-badge">🔥 限时早鸟买断 · 无后续年费</span>
+          <div class="pro-price-row">
+            <span class="pro-price">¥29</span>
+            <span class="pro-price-old">正式 ¥39</span>
+            <span class="pro-price-note">一次买断 · 永久离线有效</span>
+          </div>
+          <p style="margin:4px 0 0;font-size:0.86rem;color:var(--ink-secondary);">
+            包含免费版全部功能，并永久无限解锁以下 4 大职场效率进阶能力：
+          </p>
+          <ul class="pro-list">
+            <li><span class="pro-check blue">★</span><span><strong>一键智能脱敏（隐私与敏感数据）</strong>：本地离线自动识别手机号、邮箱、证件、密钥、金额与各类敏感数字，一键高斯模糊自然打码且可撤销</span></li>
+            <li><span class="pro-check blue">★</span><span><strong>表格转 Excel · 公式转 LaTeX</strong>：截图表格自动分列粘贴进 Excel / Markdown，数学公式秒转纯 LaTeX 并支持 KaTeX 渲染</span></li>
+            <li><span class="pro-check blue">★</span><span><strong>录音一键转 AI 会议纪要（导 PDF）</strong>：WAV/MP3 自动切片转写，结构化提炼结论、要点与待办表，快看窗一键导出 PDF</span></li>
+            <li><span class="pro-check blue">★</span><span><strong>WebDAV 跨设备 AES-256 加密同步</strong>：坚果云 / Alist / NAS 无限次手动与后台自动双向同步配置与剪贴板收藏</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Direct WeChat & Alipay Checkout Card -->
+      <div class="pay-box reveal">
+        <div class="pay-head">
+          <div>
+            <h3 style="margin:0;font-size:1.22rem;">扫码获取 WinKit Pro 永久激活码（早鸟 ¥29.00）</h3>
+            <p style="margin:4px 0 0;font-size:0.86rem;color:var(--ink-secondary);">
+              采用 ECDSA P-256 本地非对称签名验签，激活后 100% 离线永久有效（公司内网断网可用），告别年费订阅。
+            </p>
+          </div>
+          <span class="pro-badge green">已固定金额 ¥29.00 · 扫码直付</span>
+        </div>
+
+        <div class="pay-qr-grid">
+          <div class="pay-qr-card">
+            <img src="assets/pay-wechat-29.png" alt="微信扫码支付 ¥29.00 获取 WinKit Pro 早鸟买断版" loading="lazy" />
+            <div class="pay-qr-caption">微信扫码支付 · ¥29.00</div>
+          </div>
+          <div class="pay-qr-card">
+            <img src="assets/pay-alipay-29.png" alt="支付宝扫码支付 ¥29.00 获取 WinKit Pro 早鸟买断版" loading="lazy" />
+            <div class="pay-qr-caption">支付宝扫码支付 · ¥29.00</div>
+          </div>
+        </div>
+
+        <div class="pay-steps">
+          <div class="pay-step">
+            <strong>① 扫码支付并备注邮箱</strong>
+            使用微信或支付宝扫码支付 ¥29.00，建议在<strong>付款备注中填写你的接收邮箱</strong>（如 <code style="font-family:var(--font-mono);">name@qq.com</code>），便于核对后直发激活码。
+          </div>
+          <div class="pay-step">
+            <strong>② 领取专属离线激活码</strong>
+            确认收款后将向备注邮箱发送你的专属 <code style="font-family:var(--font-mono);">WKPRO-...</code> 激活码；如未填写备注或急需发货，可凭付款单号后 4 位在 <a href="https://github.com/WJAnnie/WinKit-Release/issues" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">发布页 Issues</a> 留言领取。
+          </div>
+          <div class="pay-step">
+            <strong>③ 粘贴进 WinKit 秒激活</strong>
+            打开 WinKit →「设置中心 → WinKit Pro 授权」粘贴激活码点击「立即激活」，<strong>永久解锁 4 项 Pro 进阶能力</strong>。
+          </div>
         </div>
       </div>
     </div>
